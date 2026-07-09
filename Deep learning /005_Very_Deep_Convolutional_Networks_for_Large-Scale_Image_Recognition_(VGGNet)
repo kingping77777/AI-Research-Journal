@@ -1,0 +1,122 @@
+##Very Deep Convolutional Networks for Large-Scale Image Recognition (VGGNet)
+Authors
+
+Karen Simonyan, Andrew Zisserman
+
+Published
+
+2014 (ICLR 2015)
+
+Date Read
+
+June 2026
+
+##Overview
+
+This paper investigates how increasing the depth of Convolutional Neural Networks (CNNs) affects image classification performance. Instead of using large convolution filters like AlexNet, the authors designed a much deeper architecture built almost entirely from small 3×3 convolution filters. They showed that stacking many small filters improves feature learning, reduces parameters compared to larger filters, and significantly increases accuracy.
+
+The paper evaluates networks ranging from 11 to 19 weight layers on the ImageNet dataset. The best-performing models achieved state-of-the-art results in the ILSVRC 2014 competition and became one of the most influential CNN architectures in computer vision. Even today, VGGNet is widely used for transfer learning and feature extraction because of its simple and consistent design.
+
+Things I Learned
+1. Depth Matters
+
+Increasing the depth of CNNs allows them to learn more complex visual features and improves classification accuracy.
+
+2. Small 3×3 Filters
+
+Using multiple small 3×3 convolution layers is better than using one large filter.
+
+Benefits:
+
+Fewer parameters
+More non-linearities
+Better feature extraction
+3. Stacking Small Filters
+
+Three consecutive 3×3 convolutions provide the same receptive field as one 7×7 convolution while requiring fewer parameters.
+
+4. Padding
+
+Padding preserves spatial dimensions after convolution so feature maps do not shrink too quickly.
+
+5. Max Pooling
+
+Max pooling reduces image size while preserving important information and reducing computation.
+
+6. ReLU
+
+Every convolution layer is followed by ReLU activation, making training faster and reducing the vanishing gradient problem.
+
+7. Data Augmentation
+
+The paper uses:
+
+Random Cropping
+Horizontal Flipping
+Multi-scale Training
+
+to reduce overfitting.
+
+8. Multi-Scale Testing
+
+Testing on multiple image scales improves prediction accuracy because the network learns objects at different sizes.
+
+9. Simple Architecture
+
+Unlike many later CNNs, VGGNet follows a very simple repeating structure:
+
+Input
+
+↓
+
+Convolution
+
+↓
+
+ReLU
+
+↓
+
+Convolution
+
+↓
+
+ReLU
+
+↓
+
+Pooling
+
+↓
+
+Repeat
+
+↓
+
+Fully Connected
+
+↓
+
+Softmax
+
+10. Foundation for Modern CNNs
+
+Many later architectures such as GoogLeNet, ResNet and DenseNet were developed to improve or overcome the limitations of VGGNet.
+
+Main Contributions
+Demonstrated that deeper CNNs significantly improve performance.
+Popularized the use of 3×3 convolution filters.
+Achieved state-of-the-art ImageNet accuracy.
+Became one of the most widely used feature extractors in deep learning.
+My Biggest Takeaway
+
+VGGNet showed that increasing network depth is one of the most effective ways to improve image recognition. Instead of designing complicated architectures, the authors built a very deep network using simple 3×3 convolutions, proving that simplicity combined with depth can achieve outstanding performance.
+
+Rating
+
+9.5/10
+
+Questions for Further Study
+Why do very deep networks become difficult to train?
+How does GoogLeNet reduce computation while maintaining accuracy?
+How does ResNet solve the degradation problem?
