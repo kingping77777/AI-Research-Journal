@@ -1,0 +1,140 @@
+#006 Going Deeper with Convolutions
+
+Authors: Christian Szegedy, Wei Liu, Yangqing Jia, Pierre Sermanet, Scott Reed, Dragomir Anguelov, Dumitru Erhan, Vincent Vanhoucke, Andrew Rabinovich
+
+Published: 2014
+
+Overview
+
+The paper introduces the Inception architecture, also known as GoogLeNet, a deep convolutional neural network designed to improve image classification accuracy while keeping computational cost low. Instead of simply making networks deeper and wider, the authors proposed a smarter architecture that processes image features at multiple scales simultaneously.
+
+GoogLeNet won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) 2014 with a top-5 error of 6.67%, outperforming previous CNN architectures while using significantly fewer parameters than AlexNet and VGGNet.
+
+Context
+
+Before GoogLeNet, researchers mainly improved CNN performance by increasing network depth and the number of parameters.
+
+Examples:
+
+AlexNet (8 layers)
+VGGNet (16–19 layers)
+
+Although these models achieved high accuracy, they required enormous computational resources and memory.
+
+The authors asked an important question:
+
+Can we build a network that is both deeper and computationally efficient?
+
+Their answer was the Inception Module.
+
+Main Contributions
+1. Inception Module
+
+Instead of choosing only one filter size, the network performs multiple operations in parallel.
+
+Each module contains:
+
+1×1 Convolution
+3×3 Convolution
+5×5 Convolution
+Max Pooling
+
+The outputs are concatenated together.
+
+This allows the network to capture both local and global image features simultaneously.
+
+2. 1×1 Convolution for Dimension Reduction
+
+One of the biggest innovations of the paper.
+
+Instead of directly applying expensive 3×3 and 5×5 convolutions, GoogLeNet first reduces the number of channels using inexpensive 1×1 convolutions.
+
+Benefits:
+
+Lower computation
+Fewer parameters
+Less memory usage
+Faster training
+3. Multi-Scale Feature Extraction
+
+Different objects require different receptive fields.
+
+Small filters detect:
+
+Edges
+Corners
+Fine textures
+
+Large filters detect:
+
+Object shapes
+Global structure
+
+GoogLeNet extracts all of them at the same time.
+
+4. Computational Efficiency
+
+The network contains:
+
+22 learnable layers
+About 5 million parameters
+
+Compared to AlexNet's ~60 million parameters, GoogLeNet achieves better accuracy with a much smaller model.
+
+5. Auxiliary Classifiers
+
+Training very deep networks often causes weak gradient flow.
+
+GoogLeNet adds two auxiliary classifiers in intermediate layers.
+
+These classifiers:
+
+Improve gradient propagation
+Reduce vanishing gradients
+Act as regularizers
+
+They are removed during inference.
+
+6. Global Average Pooling
+
+Instead of large fully connected layers, GoogLeNet uses Global Average Pooling before the final classifier.
+
+Advantages:
+
+Reduces parameters
+Reduces overfitting
+Improves efficiency
+Key Concepts Learned
+Inception Module
+Multi-scale feature extraction
+1×1 convolution
+Dimension reduction
+Parallel convolutions
+Auxiliary classifiers
+Global Average Pooling
+Efficient CNN design
+Results
+
+ImageNet 2014:
+
+Top-5 Error: 6.67%
+1st Place in ILSVRC 2014
+
+The model achieved state-of-the-art performance while being much smaller than previous CNNs.
+
+My Biggest Takeaway
+
+This paper taught me that improving neural networks is not only about increasing depth or adding more parameters.
+
+GoogLeNet introduced a smarter architectural design that processes information at multiple scales while keeping computational cost low. The use of 1×1 convolutions for dimension reduction and parallel convolution paths demonstrated that efficiency and accuracy can be achieved together through better network design.
+
+Rating
+
+10/10
+
+Questions for Further Study
+How do later versions of Inception (v2, v3, v4) improve upon GoogLeNet?
+Why were 1×1 convolutions so influential in later CNN architectures?
+How does GoogLeNet compare with ResNet and EfficientNet?
+Can the Inception Module be combined with attention mechanisms?
+Why did Vision Transformers eventually replace many CNN architectures?
